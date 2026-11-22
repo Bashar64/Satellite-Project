@@ -1,0 +1,13 @@
+data/
+weights/
+third_party/
+outputs/
+*.tif
+*.tiff
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.pmtiles
+__pycache__/
+.ipynb_checkpoints/
