@@ -1,0 +1,24 @@
+# ChangeOS (Swin-T) baseline on the xBD hold split.
+# Run:  python src/run_changeos_baseline.py --config configs/changeos_baseline.yaml [--sample 50]
+# Relative paths are resolved from the repo root.
+
+model_id: EVER-Z/torchange_example_changeos_swint_on_xview2_best42k
+model_revision: 4007dd10c5eaee67161e2d4a45a43da3ead6c722   # HF commit, pinned for reproducibility
+
+data_dir: data/xbd/hold       # needs images/ and targets/
+out_dir: outputs/changeos_baseline
+
+sample: 50                    # null = all 933 hold pairs
+sample_seed: 42
+
+device: auto                  # auto | cpu | cuda
+loc_threshold: 0.5            # building if sigmoid prob > 0.5 (as torchange's xView2 evaluator)
+
+# Preprocessing, identical to torchange's evaluator: RGB, A.Normalize() defaults (ImageNet mean/std,
+# max pixel 255), full 1024x1024 image, batch 1, no TTA. Damage = argmax over the 5 output channels,
+# multiplied by the localization mask ("single-map constraint").
+mean: [0.485, 0.456, 0.406]
+std: [0.229, 0.224, 0.225]
+
+n_examples: 5
+bootstrap: 2000               # resamples for 95% confidence intervals (0 to skip)

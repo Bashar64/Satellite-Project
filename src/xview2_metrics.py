@@ -19,6 +19,7 @@ from pathlib import Path
 import numpy as np
 
 DAMAGE_CLASSES = {1: "no-damage", 2: "minor-damage", 3: "major-damage", 4: "destroyed"}
+IGNORE_INDEX = 255
 
 
 @dataclass
@@ -64,10 +65,11 @@ class XviewScorer:
     dmg: dict = field(default_factory=lambda: {c: F1Counter() for c in DAMAGE_CLASSES})
 
     def add(self, loc_pred, dmg_pred, loc_targ, dmg_targ):
-        """All inputs are HxW integer arrays. loc_* > 0 means building; dmg_* in 0..4."""
+        """All inputs are HxW integer arrays. loc_* > 0 means building; dmg_* in 0..4.
+        Damage-target pixels equal to 255 (unlabelled) are ignored, as in the official scorer."""
         lp_b = (loc_pred > 0).astype(np.uint8)
         lt_b = (loc_targ > 0).astype(np.uint8)
-        dt_b = dmg_targ > 0
+        dt_b = (dmg_targ > 0) & (dmg_targ != IGNORE_INDEX)
         self.loc.add(*_tp_fn_fp(lp_b, lt_b, 1))
         dp = (dmg_pred * lp_b)[dt_b]
         dt = dmg_targ[dt_b]
@@ -94,6 +96,26 @@ class XviewScorer:
             **{f"damage_precision_{name}": self.dmg[c].precision for c, name in DAMAGE_CLASSES.items()},
             **{f"damage_recall_{name}": self.dmg[c].recall for c, name in DAMAGE_CLASSES.items()},
         }
+
+
+def bootstrap_ci(per_image: list["XviewScorer"], n_boot=2000, seed=0, alpha=0.05,
+                 keys=("score", "localization_f1", "damage_f1")) -> dict:
+    """Percentile bootstrap over images: resample images with replacement, re-pool TP/FP/FN, re-score.
+    Shows how much a score from a small sample could move with a different draw of images."""
+    rng = np.random.default_rng(seed)
+    counts = np.array([[s.loc.tp, s.loc.fn, s.loc.fp] + [v for c in DAMAGE_CLASSES
+                       for v in (s.dmg[c].tp, s.dmg[c].fn, s.dmg[c].fp)] for s in per_image], dtype=np.int64)
+    out = {k: [] for k in keys}
+    for _ in range(n_boot):
+        tot = counts[rng.integers(0, len(counts), len(counts))].sum(0)
+        sc = XviewScorer()
+        sc.loc.add(*tot[0:3])
+        for i, c in enumerate(DAMAGE_CLASSES):
+            sc.dmg[c].add(*tot[3 + 3 * i: 6 + 3 * i])
+        r = sc.result()
+        for k in keys:
+            out[k].append(r[k])
+    return {k: [float(np.quantile(v, alpha / 2)), float(np.quantile(v, 1 - alpha / 2))] for k, v in out.items()}
 
 
 def _read(p):
