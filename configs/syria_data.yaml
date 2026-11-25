@@ -1,0 +1,33 @@
+# Syria 2023 earthquake data: what to download and from where.
+# Run: python src/syria_download.py            (resumable; re-running skips files already on disk)
+out_dir: data/syria_data
+event_date: "2023-02-06"          # imagery before this date = pre, on/after = post
+
+# UNOSAT damage points (CC BY-SA). All HDX town pages link to the same bundle (EQ20230206SYR, sha1 af7a0ccd...).
+# Points mark DAMAGED buildings only ("Damage" / "Possible damage"); there are no "not damaged" points.
+unosat:
+  url: https://unosat.org/static/unosat_filesystem/3498/EQ20230206SYR_SHP.zip
+  hdx_pages:
+    - https://data.humdata.org/dataset/damage-assessment-in-jindires-and-the-surrounding-area-syria-as-of-10-february-2023
+    - https://data.humdata.org/dataset/damage-assessment-in-al-bab-syria-as-of-11-february-2023
+    - https://data.humdata.org/dataset/damage-assessment-in-a-zaz-city-aleppo-governorate-syria-as-of-9-february-2023
+    - https://data.humdata.org/dataset/damage-assessment-in-jableh-city-jableh-district-latakia-province-syria-as-of-9-february-2
+
+# town -> UNOSAT layer names (the part after "DamageStructure_" / "AnalysisExtent_"). Idlib City is skipped on purpose.
+towns:
+  jindires: [Jindires]
+  al_bab: [Albab]
+  azaz: [Azaz]
+  jableh: [Jableh, Jableh_North]
+
+# Maxar Open Data ARD tiles (CC BY-NC 4.0): every tile that touches a town's UNOSAT analysis extent.
+maxar:
+  collection: https://maxar-opendata.s3.amazonaws.com/events/Kahramanmaras-turkey-earthquake-23/collection.json
+  assets: [visual, data-mask]     # visual = 3-band 8-bit RGB COG, 0.31 m pixels, UTM; data-mask = valid-pixel polygon
+
+footprints:
+  osm_url: https://download.geofabrik.de/asia/syria-latest-free.shp.zip   # redirects to a dated snapshot; the manifest records it
+  osm_layer: gis_osm_buildings_a_free_1
+  microsoft_links: https://minedbuildings.z5.web.core.windows.net/global-buildings/dataset-links.csv
+  microsoft_region: Syria
+  microsoft_zoom: 9                 # quadkey level of the Microsoft files
