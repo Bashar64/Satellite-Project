@@ -1,0 +1,36 @@
+# BRIGHT Turkey 2023 earthquake, prepared as before/after optical pairs (run: python src/bright_prepare.py)
+out_dir: data/bright/turkey
+raw_dir: data/bright/raw
+event: turkey-earthquake
+event_date: "2023-02-06"
+
+bright:
+  repo: datasets/Kullervo/BRIGHT          # Hugging Face, CC-BY-SA-4.0 labels
+  labels_zip: target.zip                  # semantic rasters: 0 background, 1 intact, 2 damaged, 3 destroyed
+  instances_zip: cvprw26_trainval_instance_labels.zip   # per-building polygons (train/val tiles only)
+  pre_zip: pre-event.zip                  # optical pre-event images (post-event in BRIGHT is SAR, not used)
+
+# Post-event optical image per tile from Maxar Open Data (CC-BY-NC-4.0)
+maxar:
+  collection: https://maxar-opendata.s3.amazonaws.com/events/Kahramanmaras-turkey-earthquake-23/collection.json
+  min_valid: 0.98            # the acquisition must cover >= 98% of the tile
+  max_cloud_pct: 20          # skip acquisitions whose ARD tile is cloudier than this
+  prefer_before: "2023-02-20"   # images after this date get a penalty (rubble clearing and demolition start)
+  late_penalty: 0.3          # ... added to the parallax difference below
+  # ranking: the post image viewed from the most similar direction as the pre image wins (smallest parallax
+  # difference |tan(off-nadir) * (sin az, cos az)| between the two). Times 15 m = how far a 5-floor roof moves.
+
+align:
+  max_shift_m: 40            # ground-level shift found on 1/4-size edge images (align.coarse_shift)
+  max_spread_m: 2.0          # ... trusted and applied only if the 4 quarters of the tile agree within this
+  max_extra_white: 0.15      # post image with this much more white (snow/cloud) than pre: try the next one
+
+# Cities by tile centre (lon, lat); a tile belongs to the nearest one. Used for town-level splits.
+cities:
+  antakya: [36.16, 36.20]
+  kahramanmaras: [36.94, 37.58]
+  adiyaman: [38.28, 37.76]
+  malatya: [38.31, 38.35]
+  osmaniye: [36.25, 37.07]
+  islahiye: [36.63, 37.025]
+  gaziantep: [37.38, 37.07]

@@ -14,15 +14,32 @@ from __future__ import annotations
 
 from pathlib import Path
 
-import cv2
+import os
+
+os.environ.setdefault("OPENCV_LOG_LEVEL", "ERROR")   # GeoTIFF geo tags trigger harmless warnings
+import cv2  # noqa: E402
 import numpy as np
 
 
+IMAGE_EXTS = (".png", ".tif")      # xBD ships PNG; prepared BRIGHT tiles are GeoTIFF
+
+
 def list_pairs(data_dir: Path) -> list[str]:
-    stems = sorted(p.name.replace("_pre_disaster.png", "") for p in (Path(data_dir) / "images").glob("*_pre_disaster.png"))
+    """Stems that have both a pre and a post image."""
+    d = Path(data_dir) / "images"
+    stems = sorted({p.name.rsplit("_pre_disaster", 1)[0] for p in d.glob("*_pre_disaster.*") if p.suffix in IMAGE_EXTS})
+    stems = [s for s in stems if _image_path(d, s, "post") is not None]
     if not stems:
-        raise FileNotFoundError(f"No *_pre_disaster.png in {Path(data_dir) / 'images'}")
+        raise FileNotFoundError(f"No *_pre_disaster.png/.tif pairs in {d}")
     return stems
+
+
+def _image_path(d: Path, stem: str, phase: str):
+    for ext in IMAGE_EXTS:
+        p = d / f"{stem}_{phase}_disaster{ext}"
+        if p.exists():
+            return p
+    return None
 
 
 def disaster_of(stem: str) -> str:
@@ -40,7 +57,10 @@ def read_rgb(path: Path) -> np.ndarray:
 def read_pair(data_dir: Path, stem: str) -> tuple[np.ndarray, np.ndarray]:
     """(pre, post) RGB uint8 images."""
     d = Path(data_dir) / "images"
-    return read_rgb(d / f"{stem}_pre_disaster.png"), read_rgb(d / f"{stem}_post_disaster.png")
+    paths = [_image_path(d, stem, ph) for ph in ("pre", "post")]
+    if None in paths:
+        raise FileNotFoundError(f"pre/post image for {stem} in {d}")
+    return read_rgb(paths[0]), read_rgb(paths[1])
 
 
 def read_targets(data_dir: Path, stem: str) -> tuple[np.ndarray, np.ndarray]:

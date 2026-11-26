@@ -1,0 +1,28 @@
+# Which Syria buildings to label by hand, and with which images.
+# Build the queue:  python src/make_label_queue.py      Label:  notebooks/03_label_syria.ipynb
+data_dir: data/syria_data
+queue: data/syria_data/labeling/queue.csv
+labels: data/syria_data/labeling/labels.csv     # your answers, one row per click (last answer per building wins)
+
+towns:
+  azaz:
+    footprints: microsoft          # OSM has only 396 buildings in A'zaz, Microsoft 6,435
+    pre: [10300100E1700300]        # 2023-01-26, WV02, 34 deg off-nadir
+    post: [10300100E2901100]       # 2023-02-11, WV02, 34 deg off-nadir (same viewing angle as pre: good)
+    random_undamaged: 300
+  jindires:
+    footprints: osm                # OSM 12,594 vs Microsoft 7,205
+    pre: [10300100DB913300]        # 2022-10-10, WV02
+    post: [10300100E304B400, 10300100E287FA00]   # 2023-03-05 first (sharper), 2023-02-28 where it doesn't cover
+    random_undamaged: 150
+
+unosat_match_m: 10      # a UNOSAT point belongs to the nearest footprint within this distance
+min_area_m2: 15         # skip slivers
+seed: 42
+# Labels follow the xBD scale: no-damage / minor-damage / major-damage / destroyed (+ "unsure", "not a building").
+# The UNOSAT flag is NOT shown while labeling (blind labeling), so your answers can be compared with UNOSAT later.
+
+# Quality checks
+pilot: 50               # the tool pauses after this many answers so the pilot can be reviewed before going on
+repeats: 50             # buildings shown a second time (>= repeat_min_gap items later) to measure your consistency
+repeat_min_gap: 150

@@ -5,10 +5,19 @@ Show that xView2 damage models fail on Levant buildings, fine-tune on local data
 
 ## Data
 - xBD (xView2): base model and reference score
-- Syria 2023 earthquake: Maxar Open Data (collection Kahramanmaras-turkey-earthquake-23) + UNOSAT damage labels from HDX for Jindires, Al Bab, A'zaz, Jableh. Skip Idlib City.
-- Beirut 2020 explosion: Maxar Open Data + Ecopia footprints, labeled by me
-  - Label scheme: xBD 4 classes (no-damage / minor-damage / major-damage / destroyed), one label per footprint, based on what is visible in the imagery. Collapse to binary only when comparing with Syria.
-- Footprints: OSM (Geofabrik), Microsoft Global ML Building Footprints as backup
+- **Main dataset: BRIGHT, Turkey 2023 earthquake** (Hugging Face Kullervo/BRIGHT, CC-BY-SA labels; Chen et al. 2025, ESSD).
+  Expert building-damage rasters, 3 classes: intact / damaged / destroyed (= xBD no-damage / minor+major / destroyed).
+  1,114 tiles of 1024x1024 at ~0.3 m in 7 cities: Antakya, Kahramanmaras, Adiyaman, Malatya, Osmaniye, Islahiye, Gaziantep.
+  - Pre-event optical image: from BRIGHT. Post-event: BRIGHT only has SAR, so the post optical image is taken from
+    Maxar Open Data (Kahramanmaras-turkey-earthquake-23), the best covering acquisition per tile, aligned to the pre image.
+  - Antakya (historically Levantine, part of Syria until 1939) is the Levant test town; never train on it.
+  - Islahiye has near-nadir post imagery (6 deg): report it separately as the clean-imagery check.
+  - Malatya: every post image is snow-covered; leave it out of training and the main test (separate "hard case" only).
+  - Before/after viewing angles differ (roof of a 15 m building moves ~12 m median, xBD ~9 m); tile quality is in tiles.csv.
+- Syria 2023 (A'zaz, Jindires): kept only as a small extra test. Maxar post imagery covers ~130 UNOSAT damage points;
+  UNOSAT points are damaged-only, binary and noisy. Al Bab and Jableh have no Maxar post imagery. Skip Idlib City.
+- Beirut 2020: dropped for now. Maxar no longer hosts the 2020 post-event imagery; BRIGHT Beirut has only SAR after.
+- Footprints (Syria only): OSM (Geofabrik), Microsoft Global ML Building Footprints
 
 ## Environment
 Conda env: satellite-project (Python 3.11). Windows, PowerShell.
@@ -16,6 +25,7 @@ Conda env: satellite-project (Python 3.11). Windows, PowerShell.
 ## Rules
 - Split by whole town, never by random tiles
 - Syria labels are binary (damaged / not damaged) and noisy
+- BRIGHT has 3 damage classes; compare with xBD models by merging minor + major into "damaged"
 - Every pipeline step must be reproducible from configs/
 - Never commit data, imagery or model weights to git
 - After each phase, stop and show me results before continuing
