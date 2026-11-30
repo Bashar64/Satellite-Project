@@ -37,6 +37,8 @@ def main():
     a = ap.parse_args()
     cfg = yaml.safe_load(open(a.config, encoding="utf-8"))
     base = yaml.safe_load(open(resolve(cfg["base_config"]), encoding="utf-8"))
+    if cfg.get("weights"):                       # fine-tuned model: same architecture, new parameters
+        base["weights"] = str(resolve(cfg["weights"]))
     data = resolve(cfg["data_dir"])
     out = resolve(cfg["out_dir"])
     out.mkdir(parents=True, exist_ok=True)
@@ -51,8 +53,9 @@ def main():
         if timing.get("pairs_predicted"):
             json.dump(timing, open(out / "timing.json", "w"), indent=2)
 
+    xbd = cfg.get("xbd_raw_run")
     results = score_run(raw, data, tiles.set_index("stem").loc[stems], base["loc_threshold"], cfg["bootstrap"],
-                        xbd_raw=RawPredictionStore(resolve(cfg["xbd_raw_run"])), xbd_dir=resolve(base["data_dir"]),
+                        xbd_raw=RawPredictionStore(resolve(xbd)) if xbd else None, xbd_dir=resolve(base["data_dir"]),
                         out_dir=out)
     print(results.to_string())
 

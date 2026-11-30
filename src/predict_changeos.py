@@ -28,9 +28,14 @@ def pick_device(device: str = "auto") -> torch.device:
     return torch.device(device)
 
 
-def load_model(model_id: str, revision: str | None = None, device: torch.device | str = "cpu"):
+def load_model(model_id: str, revision: str | None = None, device: torch.device | str = "cpu",
+               weights: str | Path | None = None):
+    """The pinned xBD ChangeOS; with weights, its fine-tuned parameters (a state_dict) are loaded on top."""
     from torchange.models.changeos import ChangeOS
-    return ChangeOS.from_pretrained(model_id, revision=revision).to(device).eval()
+    model = ChangeOS.from_pretrained(model_id, revision=revision)
+    if weights:
+        model.load_state_dict(torch.load(weights, map_location="cpu"))
+    return model.to(device).eval()
 
 
 def to_input(pre_rgb: np.ndarray, post_rgb: np.ndarray, mean, std) -> torch.Tensor:
@@ -70,7 +75,7 @@ def predict(stems: list[str], data_dir: Path, store: PredictionStore, cfg: dict,
         return {"pairs_predicted": 0}
     dev = pick_device(device)
     t0 = time.perf_counter()
-    model = load_model(cfg["model_id"], cfg.get("model_revision"), dev)
+    model = load_model(cfg["model_id"], cfg.get("model_revision"), dev, cfg.get("weights"))
     load_s = time.perf_counter() - t0
     times = []
     for s in tqdm(todo, desc="predicting", mininterval=5):

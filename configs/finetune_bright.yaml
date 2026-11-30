@@ -1,0 +1,40 @@
+# Fine-tune the xBD-trained ChangeOS on BRIGHT Turkey training towns (runs on a Kaggle GPU).
+# Package + upload:  python src/kaggle_package.py      (then the kaggle commands it prints)
+# Train (anywhere):  python src/finetune_changeos.py --config configs/finetune_bright.yaml
+base_config: configs/changeos_baseline.yaml       # starting model (xBD ChangeOS, pinned revision) + mean/std
+
+data_dir: data/bright/turkey
+tiles: data/bright/turkey/tiles.csv
+train_cities: [adiyaman, kahramanmaras, osmaniye, gaziantep]
+# never in training: antakya (Levant test town), islahiye (clean-imagery test), malatya (snow, hard case)
+test_cities: [antakya, islahiye, malatya]
+out_dir: outputs/finetune_bright
+
+seed: 0
+iterations: 4000           # fixed schedule, no early stopping: there is no spare town to pick a checkpoint on
+batch_size: 8              # split over the GPUs (Kaggle T4 x2 -> 4 each)
+crop: 512                  # random 512x512 crops of the 1024x1024 tiles
+damage_crop_prob: 0.5      # share of crops centred on a damaged/destroyed pixel (damage is rare: oversample it)
+workers: 4
+amp: true                  # float16 mixed precision on GPU
+freeze_bn: true            # BatchNorm keeps its xBD statistics (train-mode stats on 4 crops/GPU raised the
+                           # starting loss from 1.4 to 4.0 in a check); its scale/shift weights still learn
+
+lr: 1.0e-4                 # decoder + heads
+encoder_lr_mult: 0.1       # Swin backbone learns 10x slower (keeps what it learned on xBD)
+weight_decay: 0.01
+warmup_iters: 200
+log_every: 50
+save_every: 1000           # overwrites last.pt (for resuming); final weights -> model_finetuned.pt
+
+# Loss. Labels: building mask from the pre target; damage 0 bg / 1 intact / 2 damaged / 3 destroyed from the post
+# target. The model keeps its 5 xBD outputs; for the loss, minor + major are added together into "damaged"
+# (so BRIGHT's "damaged" never has to be split into minor/major). Post-image pixels with no data are ignored.
+loss:
+  loc_bce: 1.0
+  loc_dice: 1.0
+  dmg_ce: 1.0
+  dmg_dice: 0.5
+augment:
+  flip_rot: true           # same random flip / 90-degree rotation for both images and labels
+  color_jitter: 0.1        # independent brightness/contrast change of up to 10% per image
