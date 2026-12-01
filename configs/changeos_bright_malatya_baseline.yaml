@@ -1,0 +1,10 @@
+# xBD-only ChangeOS (no fine-tuning) on Malatya, the snowy hard case. Predicted on Kaggle by run 2 (raw_xbd).
+# Run: python src/run_bright_baseline.py --config configs/changeos_bright_malatya_baseline.yaml --skip-predict
+base_config: configs/changeos_baseline.yaml
+data_dir: data/bright/turkey
+tiles: data/bright/turkey/tiles.csv
+cities: [malatya]
+raw_run: outputs/kaggle/partial/raw_xbd
+out_dir: outputs/changeos_bright_malatya_baseline
+xbd_raw_run: null
+bootstrap: 1000

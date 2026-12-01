@@ -1,0 +1,13 @@
+# Run 3 (configs/finetune_bright_malatya.yaml: run 2 + Malatya in training), predicted on Kaggle, scored here.
+# Malatya is a training town in this run, so only Antakya and Islahiye are scored.
+# Run: python src/kaggle_package.py download --config configs/finetune_bright_malatya.yaml
+#      python src/run_bright_baseline.py --config configs/changeos_bright_malatya.yaml --skip-predict
+base_config: configs/changeos_baseline.yaml
+weights: outputs/kaggle/partial_malatya/model_finetuned.pt
+data_dir: data/bright/turkey
+tiles: data/bright/turkey/tiles.csv
+cities: [antakya, islahiye]
+raw_run: outputs/kaggle/partial_malatya/raw
+out_dir: outputs/changeos_bright_malatya
+xbd_raw_run: null
+bootstrap: 1000

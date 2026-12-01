@@ -1,0 +1,12 @@
+# What goes to Kaggle (private datasets). Built by: python src/kaggle_package.py build
+# labels_for: towns whose expert labels are uploaded. Test towns go up as images only, so no label of
+# Antakya or Islahiye ever leaves this laptop; their tiles.csv rows have the label statistics removed.
+datasets:
+  levant-bright-train:
+    title: Levant BRIGHT train
+    cities: [adiyaman, kahramanmaras, osmaniye, gaziantep]
+    labels_for: [adiyaman, kahramanmaras, osmaniye, gaziantep]
+  levant-bright-extra:
+    title: Levant BRIGHT extra
+    cities: [antakya, islahiye, malatya]
+    labels_for: [malatya]          # malatya is trained on in run 3 (configs/finetune_bright_malatya.yaml)

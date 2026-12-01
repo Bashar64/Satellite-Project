@@ -1,0 +1,32 @@
+# Data for the dashboard (dashboard/public/data/), built by: python src/export_dashboard.py
+# Every number comes from the scored runs below (model footprints, damaged = damaged + destroyed).
+data_dir: data/bright/turkey
+tiles: data/bright/turkey/tiles.csv
+out_dir: dashboard/public/data
+runs:                                   # key: label, scored output folders (first one that has the town wins)
+  base:  {label: "Original xBD model", dirs: [outputs/changeos_bright, outputs/changeos_bright_malatya_baseline]}
+  run1:  {label: "Fine-tune 1", dirs: [outputs/changeos_bright_finetuned]}
+  run2:  {label: "Fine-tune 2: partial-damage focus", dirs: [outputs/changeos_bright_partial]}
+  run3:  {label: "Fine-tune 3: + Malatya", dirs: [outputs/changeos_bright_malatya]}
+best: run3                              # the model shown on the map and in the examples
+xbd_reference: outputs/changeos_bright  # its results.csv holds the xbd-hold row (the model on its own data)
+training_logs:
+  run1: outputs/kaggle/finetune_bright/log.csv
+  run2: outputs/kaggle/partial/log.csv
+  run3: outputs/kaggle/partial_malatya/log.csv
+towns:
+  antakya:  {label: Antakya, note: "Main test town, never trained on"}
+  islahiye: {label: Islahiye, note: "Clean, near-overhead photos"}
+  malatya:  {label: Malatya, note: "Snow-covered photos; a training town from fine-tune 3"}
+map_towns: [antakya, islahiye]          # buildings drawn on the map (test towns only)
+map_damage_only: true                   # draw only buildings that experts or a model called damaged
+tour:                                   # the map's Previous / Next stops: an overview, then the most damaged tiles
+  stops: {antakya: 6, islahiye: 2}
+  min_gap_m: 500
+examples:                               # before/after tiles; picked automatically if empty
+  n: 4
+  towns: [antakya]
+  min_damaged: 25
+image_size: 1024                        # example JPEG width in pixels
+bootstrap: 1000
+seed: 0

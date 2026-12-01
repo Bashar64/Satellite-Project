@@ -32,7 +32,7 @@ import yaml
 from shapely.geometry import box, shape
 
 ROOT = Path(__file__).resolve().parents[1]
-UA = {"User-Agent": "levant-damage-research/0.1 (python-urllib)"}
+UA = {"User-Agent": "satellite-damage-research/0.1 (python-urllib)"}
 
 
 # ---------- small helpers ----------

@@ -1,7 +1,7 @@
-# Levant Building Damage Assessment
+# Satellite Damage Assessment: fine-tuning a building-damage model
 
 ## Goal
-Show that xView2 damage models fail on Levant buildings, fine-tune on local data, measure the improvement, and ship a dashboard on Vercel.
+Show that an xView2 damage model trained on global disasters fails on a new earthquake (Turkey 2023), fine-tune it on local data, measure the improvement, and ship a dashboard on Vercel.
 
 ## Data
 - xBD (xView2): base model and reference score
@@ -10,9 +10,10 @@ Show that xView2 damage models fail on Levant buildings, fine-tune on local data
   1,114 tiles of 1024x1024 at ~0.3 m in 7 cities: Antakya, Kahramanmaras, Adiyaman, Malatya, Osmaniye, Islahiye, Gaziantep.
   - Pre-event optical image: from BRIGHT. Post-event: BRIGHT only has SAR, so the post optical image is taken from
     Maxar Open Data (Kahramanmaras-turkey-earthquake-23), the best covering acquisition per tile, aligned to the pre image.
-  - Antakya (historically Levantine, part of Syria until 1939) is the Levant test town; never train on it.
+  - Antakya (hardest-hit city) is the main test town; never train on it.
   - Islahiye has near-nadir post imagery (6 deg): report it separately as the clean-imagery check.
-  - Malatya: every post image is snow-covered; leave it out of training and the main test (separate "hard case" only).
+  - Malatya: every post image is snow-covered; never in the main test. Runs 1-2 leave it out ("hard case" test only);
+    from run 3 (configs/finetune_bright_malatya.yaml) it is a training town, by user decision (more damaged examples).
   - Before/after viewing angles differ (roof of a 15 m building moves ~12 m median, xBD ~9 m); tile quality is in tiles.csv.
 - Syria 2023 (A'zaz, Jindires): kept only as a small extra test. Maxar post imagery covers ~130 UNOSAT damage points;
   UNOSAT points are damaged-only, binary and noisy. Al Bab and Jableh have no Maxar post imagery. Skip Idlib City.

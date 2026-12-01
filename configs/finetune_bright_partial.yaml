@@ -1,0 +1,18 @@
+# Run 2 = run 1 (configs/finetune_bright.yaml) + focus on PARTIAL damage, its weak spot (9% caught on Antakya).
+# Same towns, same steps, starts again from the xBD model, so the difference to run 1 is only these two changes.
+# Push to Kaggle: python src/kaggle_package.py push --config configs/finetune_bright_partial.yaml
+extends: configs/finetune_bright.yaml
+run_name: partial
+out_dir: outputs/finetune_bright_partial
+
+# 40% of crops centred on a partly damaged building, 20% on a destroyed one, 40% random (run 1: 50% on either)
+crop_focus: {damaged: 0.4, destroyed: 0.2}
+# Cross-entropy weights [background, intact, damaged, destroyed]. In the training towns damaged and destroyed are
+# 0.56% / 0.63% of pixels vs 27% intact; inverse square-root frequency would give ~7 for both. Capped at 4 for
+# damaged (the focus) and 2 for destroyed (already improved) to limit false alarms. Not tuned on any test town.
+dmg_class_weights: [1, 1, 4, 2]
+
+# after training, Kaggle also predicts these towns (images only: their labels are never uploaded)
+kaggle_eval:
+  cities: [antakya, islahiye, malatya]
+  baseline_cities: [malatya]     # the xBD model on Malatya too, so Malatya gets a before/after

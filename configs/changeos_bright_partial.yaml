@@ -1,0 +1,12 @@
+# Run 2 (configs/finetune_bright_partial.yaml: partial-damage focus), predicted on Kaggle, scored here.
+# Run: python src/kaggle_package.py download --config configs/finetune_bright_partial.yaml
+#      python src/run_bright_baseline.py --config configs/changeos_bright_partial.yaml --skip-predict
+base_config: configs/changeos_baseline.yaml
+weights: outputs/kaggle/partial/model_finetuned.pt
+data_dir: data/bright/turkey
+tiles: data/bright/turkey/tiles.csv
+cities: [antakya, islahiye, malatya]   # malatya = snowy hard case, reported separately
+raw_run: outputs/kaggle/partial/raw    # predictions made on Kaggle
+out_dir: outputs/changeos_bright_partial
+xbd_raw_run: null
+bootstrap: 1000

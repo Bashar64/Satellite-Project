@@ -1,0 +1,11 @@
+# Run 3 = run 2 (partial-damage focus) + Malatya in training (snowy after-photos, 334 damaged/destroyed buildings).
+# Malatya stops being a test town here. Antakya and Islahiye stay unseen.
+# Push to Kaggle: python src/kaggle_package.py push --config configs/finetune_bright_malatya.yaml
+extends: configs/finetune_bright_partial.yaml
+run_name: partial_malatya
+out_dir: outputs/finetune_bright_malatya
+train_cities: [adiyaman, kahramanmaras, osmaniye, gaziantep, malatya]
+test_cities: [antakya, islahiye]
+kaggle_eval:
+  cities: [antakya, islahiye]
+  baseline_cities: []

@@ -34,6 +34,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--config", default=str(ROOT / "configs/changeos_bright.yaml"))
     ap.add_argument("--skip-predict", action="store_true")
+    ap.add_argument("--predict-only", action="store_true", help="no scoring (e.g. on Kaggle, where test labels are absent)")
     a = ap.parse_args()
     cfg = yaml.safe_load(open(a.config, encoding="utf-8"))
     base = yaml.safe_load(open(resolve(cfg["base_config"]), encoding="utf-8"))
@@ -52,6 +53,8 @@ def main():
         timing = predict(stems, data, raw, base, base["device"])
         if timing.get("pairs_predicted"):
             json.dump(timing, open(out / "timing.json", "w"), indent=2)
+    if a.predict_only:
+        return
 
     xbd = cfg.get("xbd_raw_run")
     results = score_run(raw, data, tiles.set_index("stem").loc[stems], base["loc_threshold"], cfg["bootstrap"],

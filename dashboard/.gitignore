@@ -1,0 +1,8 @@
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.vercel
+# built by python src/export_dashboard.py (configs/dashboard.yaml); never committed
+public/data/

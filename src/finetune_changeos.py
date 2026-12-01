@@ -38,31 +38,64 @@ def resolve(p) -> Path:
     return p if p.is_absolute() else ROOT / p
 
 
+def load_config(path) -> dict:
+    """YAML config; 'extends: other.yaml' loads that one first and overrides it (nested dicts merged)."""
+    cfg = yaml.safe_load(open(path, encoding="utf-8"))
+    parent = cfg.pop("extends", None)
+    if not parent:
+        return cfg
+
+    def merge(a, b):
+        out = dict(a)
+        for k, v in b.items():
+            out[k] = merge(a[k], v) if isinstance(v, dict) and isinstance(a.get(k), dict) else v
+        return out
+    return merge(load_config(resolve(parent)), cfg)
+
+
+FOCUS_CLASSES = {"any_damage": (2, 3), "damaged": (2,), "destroyed": (3,)}
+
+
+def crop_focus(cfg: dict, tiles: pd.DataFrame) -> list[tuple[float, tuple, list[str]]]:
+    """[(probability, label classes to centre on, tiles that have them)]. Run 1 used damage_crop_prob only."""
+    spec = cfg.get("crop_focus") or {"any_damage": cfg.get("damage_crop_prob", 0)}
+    has = {"any_damage": tiles.px_damaged + tiles.px_destroyed > 0, "damaged": tiles.px_damaged > 0,
+           "destroyed": tiles.px_destroyed > 0}
+    return [(p, FOCUS_CLASSES[k], tiles.stem[has[k]].tolist()) for k, p in spec.items() if p > 0]
+
+
 # ---------------------------------------------------------------- data
 class TileCrops(torch.utils.data.Dataset):
     """Item i = one random crop. The random choices depend only on (seed, i), so a run is reproducible whatever the
     number of workers, and resuming at iteration k continues with exactly the crops a full run would have used."""
 
-    def __init__(self, data_dir: Path, stems: list[str], damage_stems: list[str], cfg: dict, base: dict,
+    def __init__(self, data_dir: Path, stems: list[str], focus: list, cfg: dict, base: dict,
                  n_items: int, offset: int = 0):
-        self.d, self.stems, self.damage_stems = Path(data_dir), stems, damage_stems
+        self.d, self.stems, self.focus = Path(data_dir), stems, [f for f in focus if f[2]]
         self.c, self.base, self.n, self.offset = cfg["crop"], base, n_items, offset
-        self.p_dmg, self.aug, self.seed = cfg["damage_crop_prob"], cfg["augment"], cfg["seed"]
+        self.aug, self.seed = cfg["augment"], cfg["seed"]
 
     def __len__(self):
         return self.n
 
     def __getitem__(self, i):
         rng = np.random.default_rng([self.seed, self.offset + i])
-        on_damage = self.damage_stems and rng.random() < self.p_dmg
-        s = (self.damage_stems if on_damage else self.stems)[rng.integers(len(self.damage_stems if on_damage else self.stems))]
+        classes, pool = None, self.stems
+        if self.focus:                     # with probability p, centre the crop on a pixel of these classes
+            u, acc = rng.random(), 0.0
+            for p, cls, stems in self.focus:
+                acc += p
+                if u < acc:
+                    classes, pool = cls, stems
+                    break
+        s = pool[rng.integers(len(pool))]
         pre, post = read_pair(self.d, s)
         loc, dmg = read_targets(self.d, s)
         dmg = dmg.copy()
         dmg[post.max(axis=2) == 0] = 255                     # no post image there: ignore for the damage loss
         H, W = loc.shape
         c = self.c
-        ys, xs = np.nonzero((dmg >= 2) & (dmg <= 3)) if on_damage else ((), ())
+        ys, xs = np.nonzero(np.isin(dmg, classes)) if classes else ((), ())
         if len(ys):
             k = rng.integers(len(ys))
             jitter = rng.integers(-c // 4, c // 4 + 1, size=2)
@@ -117,13 +150,14 @@ def compute_losses(loc_logit, dam_logit, loc, dmg, w: dict) -> dict:
     out = {"loc_bce": F.binary_cross_entropy_with_logits(s, loc),
            "loc_dice": 1 - (2 * (p * loc).sum() + 1) / (p.sum() + loc.sum() + 1)}
     lp = merged_log_probs(dam_logit)
-    out["dmg_ce"] = F.nll_loss(lp, dmg, ignore_index=255)
+    cw = w.get("_class_weights")
+    out["dmg_ce"] = F.nll_loss(lp, dmg, ignore_index=255, weight=None if cw is None else cw.to(lp.device))
     valid = (dmg != 255)[:, None].float()
     q = lp.exp() * valid
     oh = F.one_hot(dmg.clamp(max=3), 4).permute(0, 3, 1, 2).float() * valid
     inter, den, present = (q * oh).sum((0, 2, 3)), q.sum((0, 2, 3)) + oh.sum((0, 2, 3)), oh.sum((0, 2, 3)) > 0
     out["dmg_dice"] = (1 - (2 * inter + 1) / (den + 1))[present].mean()
-    out["total"] = sum(w[k] * out[k] for k in w)
+    out["total"] = sum(w[k] * out[k] for k in ("loc_bce", "loc_dice", "dmg_ce", "dmg_dice"))
     return out
 
 
@@ -136,7 +170,7 @@ def main():
     for k in ("iterations", "batch-size", "crop", "workers"):
         ap.add_argument(f"--{k}", type=int)
     a = ap.parse_args()
-    cfg = yaml.safe_load(open(a.config, encoding="utf-8"))
+    cfg = load_config(a.config)
     for k in ("data_dir", "tiles", "out_dir", "iterations", "batch_size", "crop", "workers"):
         if getattr(a, k) is not None:
             cfg[k] = getattr(a, k)
@@ -150,8 +184,14 @@ def main():
     tiles = tiles[tiles.city.isin(cfg["train_cities"]) & (tiles.post_status == "ok")]
     tiles = tiles[[(data / "images" / f"{s}_post_disaster.tif").exists() for s in tiles.stem]]
     stems = tiles.stem.tolist()
+    focus = crop_focus(cfg, tiles)
     damage_stems = tiles.stem[(tiles.px_damaged + tiles.px_destroyed) > 0].tolist()
     print(f"{len(stems)} training tiles ({len(damage_stems)} with damage) from {sorted(tiles.city.unique())}")
+    print("crop focus:", [(p, cls, len(s)) for p, cls, s in focus], "| damage class weights:",
+          cfg.get("dmg_class_weights"))
+    loss_w = dict(cfg["loss"])
+    if cfg.get("dmg_class_weights"):        # [background, intact, damaged, destroyed] in the cross-entropy
+        loss_w["_class_weights"] = torch.tensor(cfg["dmg_class_weights"], dtype=torch.float32)
 
     torch.manual_seed(cfg["seed"])
     dev = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -195,7 +235,7 @@ def main():
         return
 
     bs = cfg["batch_size"]
-    ds = TileCrops(data, stems, damage_stems, cfg, base, n_items=(iters - start) * bs, offset=start * bs)
+    ds = TileCrops(data, stems, focus, cfg, base, n_items=(iters - start) * bs, offset=start * bs)
     loader = torch.utils.data.DataLoader(ds, batch_size=bs, shuffle=False, drop_last=True,
                                          num_workers=cfg["workers"], pin_memory=dev.type == "cuda",
                                          persistent_workers=cfg["workers"] > 0)
@@ -210,7 +250,7 @@ def main():
         x, loc, dmg = x.to(dev, non_blocking=True), loc.to(dev, non_blocking=True), dmg.to(dev, non_blocking=True)
         with torch.autocast(dev.type, dtype=torch.float16, enabled=use_amp):
             loc_logit, dam_logit = net(x)
-        losses = compute_losses(loc_logit, dam_logit, loc, dmg, cfg["loss"])
+        losses = compute_losses(loc_logit, dam_logit, loc, dmg, loss_w)
         opt.zero_grad(set_to_none=True)
         scaler.scale(losses["total"]).backward()
         scaler.step(opt)

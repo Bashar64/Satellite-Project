@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+/* Palette: white paper, near-black ink, one signal red. Damage colours are a one-hue red ramp
+   (checked for colour-blind separation); intact stays neutral grey so red always means damage. */
+@theme {
+  --font-serif: var(--font-newsreader), Georgia, serif;
+  --font-sans: var(--font-public-sans), "Helvetica Neue", Arial, sans-serif;
+
+  --color-paper: #ffffff;
+  --color-ink: #161616;
+  --color-ink-2: #555555;
+  --color-ink-3: #7a7a7a;
+  --color-rule: #e3e3e3;
+  --color-wash: #f6f5f3;
+  --color-signal: #c8102e;
+  --color-signal-dark: #8f0b20;
+
+  --color-intact: #c4c4c4;
+  --color-damaged: #ef6b63;
+  --color-destroyed: #a50f15;
+  --color-baseline: #8a8a8a;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "tnum" 1, "lnum" 1;
+  -webkit-font-smoothing: antialiased;
+}
+
+.num {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* range slider used in the before/after viewer */
+input[type="range"].scrub {
+  appearance: none;
+  background: transparent;
+  width: 100%;
+}
+input[type="range"].scrub::-webkit-slider-runnable-track {
+  height: 2px;
+  background: var(--color-rule);
+}
+input[type="range"].scrub::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -6px;
+  background: var(--color-signal);
+  border: 2px solid var(--color-paper);
+  box-shadow: 0 0 0 1px var(--color-signal);
+}
+input[type="range"].scrub::-moz-range-track {
+  height: 2px;
+  background: var(--color-rule);
+}
+input[type="range"].scrub::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 0;
+  background: var(--color-signal);
+  border: 2px solid var(--color-paper);
+}
+
+.maplibregl-popup-content {
+  border-radius: 0 !important;
+  padding: 10px 12px !important;
+  font-family: var(--font-sans);
+  box-shadow: 0 1px 0 var(--color-rule), 0 0 0 1px var(--color-rule) !important;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 2px;
+}
+
+/* page width: 96% of the screen, with at least 16px either side on phones */
+.wrap {
+  width: min(96%, calc(100% - 32px));
+  margin-inline: auto;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
