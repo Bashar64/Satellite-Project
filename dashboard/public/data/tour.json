@@ -1,0 +1,198 @@
+[
+ {
+  "kind": "overview",
+  "town": "antakya",
+  "tiles": 130,
+  "bounds": [
+   36.133996,
+   36.184166,
+   36.185469,
+   36.223892
+  ],
+  "buildings": 13549,
+  "damaged": 2466,
+  "destroyed": 829,
+  "found_base": 290,
+  "found_best": 752,
+  "false_base": 334,
+  "false_best": 319
+ },
+ {
+  "kind": "area",
+  "town": "antakya",
+  "stem": "turkey-earthquake_00001039",
+  "bounds": [
+   36.147474,
+   36.20676,
+   36.151049,
+   36.209657
+  ],
+  "date": "2023-02-11",
+  "off_nadir": 34.0,
+  "buildings": 281,
+  "damaged": 124,
+  "destroyed": 23,
+  "found_base": 19,
+  "found_best": 16,
+  "false_base": 4,
+  "false_best": 4
+ },
+ {
+  "kind": "area",
+  "town": "antakya",
+  "stem": "turkey-earthquake_00001053",
+  "bounds": [
+   36.154521,
+   36.204112,
+   36.158095,
+   36.207008
+  ],
+  "date": "2023-02-11",
+  "off_nadir": 34.0,
+  "buildings": 143,
+  "damaged": 115,
+  "destroyed": 49,
+  "found_base": 10,
+  "found_best": 52,
+  "false_base": 5,
+  "false_best": 3
+ },
+ {
+  "kind": "area",
+  "town": "antakya",
+  "stem": "turkey-earthquake_00001072",
+  "bounds": [
+   36.151253,
+   36.198401,
+   36.154827,
+   36.201298
+  ],
+  "date": "2023-02-11",
+  "off_nadir": 34.05,
+  "buildings": 188,
+  "damaged": 85,
+  "destroyed": 15,
+  "found_base": 13,
+  "found_best": 11,
+  "false_base": 17,
+  "false_best": 11
+ },
+ {
+  "kind": "area",
+  "town": "antakya",
+  "stem": "turkey-earthquake_00001074",
+  "bounds": [
+   36.158197,
+   36.198566,
+   36.161771,
+   36.201463
+  ],
+  "date": "2023-02-11",
+  "off_nadir": 34.05,
+  "buildings": 185,
+  "damaged": 70,
+  "destroyed": 36,
+  "found_base": 8,
+  "found_best": 26,
+  "false_base": 2,
+  "false_best": 16
+ },
+ {
+  "kind": "area",
+  "town": "antakya",
+  "stem": "turkey-earthquake_00001003",
+  "bounds": [
+   36.157586,
+   36.21545,
+   36.16116,
+   36.218346
+  ],
+  "date": "2023-02-11",
+  "off_nadir": 34.0,
+  "buildings": 114,
+  "damaged": 60,
+  "destroyed": 22,
+  "found_base": 11,
+  "found_best": 32,
+  "false_base": 6,
+  "false_best": 10
+ },
+ {
+  "kind": "area",
+  "town": "antakya",
+  "stem": "turkey-earthquake_00001028",
+  "bounds": [
+   36.154317,
+   36.20974,
+   36.157891,
+   36.212636
+  ],
+  "date": "2023-02-11",
+  "off_nadir": 34.0,
+  "buildings": 104,
+  "damaged": 48,
+  "destroyed": 27,
+  "found_base": 1,
+  "found_best": 23,
+  "false_base": 1,
+  "false_best": 4
+ },
+ {
+  "kind": "overview",
+  "town": "islahiye",
+  "tiles": 122,
+  "bounds": [
+   36.608594,
+   37.004513,
+   36.657827,
+   37.04455
+  ],
+  "buildings": 6614,
+  "damaged": 433,
+  "destroyed": 140,
+  "found_base": 80,
+  "found_best": 106,
+  "false_base": 96,
+  "false_best": 35
+ },
+ {
+  "kind": "area",
+  "town": "islahiye",
+  "stem": "turkey-earthquake_00000930",
+  "bounds": [
+   36.633167,
+   37.021753,
+   36.636765,
+   37.024638
+  ],
+  "date": "2023-02-07",
+  "off_nadir": 6.05,
+  "buildings": 152,
+  "damaged": 34,
+  "destroyed": 18,
+  "found_base": 6,
+  "found_best": 16,
+  "false_base": 2,
+  "false_best": 2
+ },
+ {
+  "kind": "area",
+  "town": "islahiye",
+  "stem": "turkey-earthquake_00000950",
+  "bounds": [
+   36.626321,
+   37.015983,
+   36.629919,
+   37.018868
+  ],
+  "date": "2023-02-07",
+  "off_nadir": 6.1,
+  "buildings": 191,
+  "damaged": 27,
+  "destroyed": 10,
+  "found_base": 1,
+  "found_best": 3,
+  "false_base": 0,
+  "false_best": 0
+ }
+]

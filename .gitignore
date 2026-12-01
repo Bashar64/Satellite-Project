@@ -16,3 +16,5 @@ __pycache__/
 .claude/
 .env
 kaggle.json
+# dashboard numbers + map data are committed for Vercel (photos excluded in dashboard/.gitignore)
+!dashboard/public/data/

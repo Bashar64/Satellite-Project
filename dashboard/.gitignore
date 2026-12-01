@@ -4,5 +4,6 @@ out/
 next-env.d.ts
 *.tsbuildinfo
 .vercel
-# built by python src/export_dashboard.py (configs/dashboard.yaml); never committed
-public/data/
+# built by python src/export_dashboard.py (configs/dashboard.yaml). The numbers and map data are committed so
+# Vercel can build from GitHub; the before/after photos are imagery and stay out.
+public/data/examples/

@@ -1,0 +1,1055 @@
+{
+ "runs": {
+  "base": "Original xBD model",
+  "run1": "Fine-tune 1",
+  "run2": "Fine-tune 2: partial-damage focus",
+  "run3": "Fine-tune 3: + Malatya"
+ },
+ "best": "run3",
+ "towns": {
+  "antakya": {
+   "label": "Antakya",
+   "note": "Main test town, never trained on",
+   "runs": {
+    "base": {
+     "f1": 0.1877,
+     "f1_low": 0.1392,
+     "f1_high": 0.2364,
+     "precision": 0.4647,
+     "recall": 0.1176,
+     "accuracy": 0.8147,
+     "catch_damaged": 0.0941,
+     "catch_destroyed": 0.1641,
+     "destroyed_as_destroyed": 0.0893,
+     "false_alarm": 0.0301,
+     "detected": 0.8534,
+     "loc_f1": 0.7769,
+     "confusion": {
+      "intact": [
+       1517,
+       9232,
+       226,
+       108
+      ],
+      "damaged": [
+       267,
+       1216,
+       108,
+       46
+      ],
+      "destroyed": [
+       202,
+       491,
+       62,
+       74
+      ]
+     }
+    },
+    "run1": {
+     "f1": 0.3525,
+     "f1_low": 0.2935,
+     "f1_high": 0.4089,
+     "precision": 0.7918,
+     "recall": 0.2267,
+     "accuracy": 0.8484,
+     "catch_damaged": 0.0916,
+     "catch_destroyed": 0.4934,
+     "destroyed_as_destroyed": 0.4789,
+     "false_alarm": 0.0133,
+     "detected": 0.9782,
+     "loc_f1": 0.9004,
+     "confusion": {
+      "intact": [
+       269,
+       10667,
+       8,
+       139
+      ],
+      "damaged": [
+       18,
+       1469,
+       15,
+       135
+      ],
+      "destroyed": [
+       8,
+       412,
+       12,
+       397
+      ]
+     }
+    },
+    "run2": {
+     "f1": 0.3635,
+     "f1_low": 0.3041,
+     "f1_high": 0.4218,
+     "precision": 0.7289,
+     "recall": 0.2421,
+     "accuracy": 0.8457,
+     "catch_damaged": 0.1136,
+     "catch_destroyed": 0.4958,
+     "destroyed_as_destroyed": 0.4668,
+     "false_alarm": 0.02,
+     "detected": 0.9772,
+     "loc_f1": 0.8988,
+     "confusion": {
+      "intact": [
+       284,
+       10577,
+       80,
+       142
+      ],
+      "damaged": [
+       16,
+       1435,
+       42,
+       144
+      ],
+      "destroyed": [
+       9,
+       409,
+       24,
+       387
+      ]
+     }
+    },
+    "run3": {
+     "f1": 0.4252,
+     "f1_low": 0.3629,
+     "f1_high": 0.483,
+     "precision": 0.7021,
+     "recall": 0.3049,
+     "accuracy": 0.85,
+     "catch_damaged": 0.168,
+     "catch_destroyed": 0.5754,
+     "destroyed_as_destroyed": 0.5175,
+     "false_alarm": 0.0288,
+     "detected": 0.9782,
+     "loc_f1": 0.9006,
+     "confusion": {
+      "intact": [
+       270,
+       10494,
+       92,
+       227
+      ],
+      "damaged": [
+       17,
+       1345,
+       74,
+       201
+      ],
+      "destroyed": [
+       8,
+       344,
+       48,
+       429
+      ]
+     }
+    }
+   },
+   "buildings": 13549,
+   "tiles": 130,
+   "counts": {
+    "intact": 11083,
+    "damaged": 1637,
+    "destroyed": 829
+   },
+   "always_intact_accuracy": 0.818
+  },
+  "islahiye": {
+   "label": "Islahiye",
+   "note": "Clean, near-overhead photos",
+   "runs": {
+    "base": {
+     "f1": 0.2627,
+     "f1_low": 0.1633,
+     "f1_high": 0.3528,
+     "precision": 0.4545,
+     "recall": 0.1848,
+     "accuracy": 0.9321,
+     "catch_damaged": 0.1092,
+     "catch_destroyed": 0.3429,
+     "destroyed_as_destroyed": 0.2643,
+     "false_alarm": 0.0155,
+     "detected": 0.8568,
+     "loc_f1": 0.7868,
+     "confusion": {
+      "intact": [
+       876,
+       5209,
+       81,
+       15
+      ],
+      "damaged": [
+       43,
+       218,
+       24,
+       8
+      ],
+      "destroyed": [
+       28,
+       64,
+       11,
+       37
+      ]
+     }
+    },
+    "run1": {
+     "f1": 0.3178,
+     "f1_low": 0.2099,
+     "f1_high": 0.4197,
+     "precision": 0.8333,
+     "recall": 0.1963,
+     "accuracy": 0.9448,
+     "catch_damaged": 0.0853,
+     "catch_destroyed": 0.4286,
+     "destroyed_as_destroyed": 0.25,
+     "false_alarm": 0.0028,
+     "detected": 0.9493,
+     "loc_f1": 0.8835,
+     "confusion": {
+      "intact": [
+       325,
+       5839,
+       10,
+       7
+      ],
+      "damaged": [
+       6,
+       262,
+       8,
+       17
+      ],
+      "destroyed": [
+       4,
+       76,
+       25,
+       35
+      ]
+     }
+    },
+    "run2": {
+     "f1": 0.3702,
+     "f1_low": 0.2505,
+     "f1_high": 0.4748,
+     "precision": 0.7379,
+     "recall": 0.2471,
+     "accuracy": 0.945,
+     "catch_damaged": 0.1365,
+     "catch_destroyed": 0.4786,
+     "destroyed_as_destroyed": 0.2643,
+     "false_alarm": 0.0061,
+     "detected": 0.9492,
+     "loc_f1": 0.8824,
+     "confusion": {
+      "intact": [
+       326,
+       5817,
+       32,
+       6
+      ],
+      "damaged": [
+       6,
+       247,
+       27,
+       13
+      ],
+      "destroyed": [
+       4,
+       69,
+       30,
+       37
+      ]
+     }
+    },
+    "run3": {
+     "f1": 0.3693,
+     "f1_low": 0.2601,
+     "f1_high": 0.4588,
+     "precision": 0.7518,
+     "recall": 0.2448,
+     "accuracy": 0.9453,
+     "catch_damaged": 0.116,
+     "catch_destroyed": 0.5143,
+     "destroyed_as_destroyed": 0.2357,
+     "false_alarm": 0.0057,
+     "detected": 0.9557,
+     "loc_f1": 0.8818,
+     "confusion": {
+      "intact": [
+       286,
+       5860,
+       21,
+       14
+      ],
+      "damaged": [
+       5,
+       254,
+       19,
+       15
+      ],
+      "destroyed": [
+       2,
+       66,
+       39,
+       33
+      ]
+     }
+    }
+   },
+   "buildings": 6614,
+   "tiles": 122,
+   "counts": {
+    "intact": 6181,
+    "damaged": 293,
+    "destroyed": 140
+   },
+   "always_intact_accuracy": 0.9345
+  },
+  "malatya": {
+   "label": "Malatya",
+   "note": "Snow-covered photos; a training town from fine-tune 3",
+   "runs": {
+    "base": {
+     "f1": 0.0027,
+     "f1_low": 0.0,
+     "f1_high": 0.0087,
+     "precision": 0.25,
+     "recall": 0.0014,
+     "accuracy": 0.9635,
+     "catch_damaged": 0.0,
+     "catch_destroyed": 0.0048,
+     "destroyed_as_destroyed": 0.0048,
+     "false_alarm": 0.0002,
+     "detected": 0.8801,
+     "loc_f1": 0.8763,
+     "confusion": {
+      "intact": [
+       2378,
+       16931,
+       0,
+       3
+      ],
+      "damaged": [
+       16,
+       503,
+       0,
+       0
+      ],
+      "destroyed": [
+       9,
+       200,
+       0,
+       1
+      ]
+     }
+    },
+    "run1": {
+     "f1": 0.176,
+     "f1_low": 0.1168,
+     "f1_high": 0.2277,
+     "precision": 0.4039,
+     "recall": 0.1125,
+     "accuracy": 0.9617,
+     "catch_damaged": 0.0482,
+     "catch_destroyed": 0.2714,
+     "destroyed_as_destroyed": 0.2286,
+     "false_alarm": 0.0063,
+     "detected": 0.9539,
+     "loc_f1": 0.9196,
+     "confusion": {
+      "intact": [
+       918,
+       18273,
+       78,
+       43
+      ],
+      "damaged": [
+       4,
+       490,
+       4,
+       21
+      ],
+      "destroyed": [
+       1,
+       152,
+       9,
+       48
+      ]
+     }
+    },
+    "run2": {
+     "f1": 0.1858,
+     "f1_low": 0.1232,
+     "f1_high": 0.2322,
+     "precision": 0.2711,
+     "recall": 0.1413,
+     "accuracy": 0.9549,
+     "catch_damaged": 0.0732,
+     "catch_destroyed": 0.3095,
+     "destroyed_as_destroyed": 0.1762,
+     "false_alarm": 0.0143,
+     "detected": 0.9558,
+     "loc_f1": 0.9179,
+     "confusion": {
+      "intact": [
+       881,
+       18154,
+       237,
+       40
+      ],
+      "damaged": [
+       3,
+       478,
+       15,
+       23
+      ],
+      "destroyed": [
+       1,
+       144,
+       28,
+       37
+      ]
+     }
+    }
+   },
+   "buildings": 20041,
+   "tiles": 168,
+   "counts": {
+    "intact": 19312,
+    "damaged": 519,
+    "destroyed": 210
+   },
+   "always_intact_accuracy": 0.9636
+  }
+ },
+ "gains": [
+  {
+   "town": "antakya",
+   "from": "base",
+   "to": "run1",
+   "low": 0.1005,
+   "high": 0.226,
+   "gain": 0.1648
+  },
+  {
+   "town": "antakya",
+   "from": "base",
+   "to": "run2",
+   "low": 0.1093,
+   "high": 0.2374,
+   "gain": 0.1758
+  },
+  {
+   "town": "antakya",
+   "from": "base",
+   "to": "run3",
+   "low": 0.1704,
+   "high": 0.2982,
+   "gain": 0.2375
+  },
+  {
+   "town": "antakya",
+   "from": "run1",
+   "to": "run2",
+   "low": -0.0011,
+   "high": 0.0227,
+   "gain": 0.011
+  },
+  {
+   "town": "antakya",
+   "from": "run1",
+   "to": "run3",
+   "low": 0.0524,
+   "high": 0.0938,
+   "gain": 0.0727
+  },
+  {
+   "town": "antakya",
+   "from": "run2",
+   "to": "run3",
+   "low": 0.0437,
+   "high": 0.0798,
+   "gain": 0.0617
+  },
+  {
+   "town": "islahiye",
+   "from": "base",
+   "to": "run1",
+   "low": 0.014,
+   "high": 0.0913,
+   "gain": 0.0551
+  },
+  {
+   "town": "islahiye",
+   "from": "base",
+   "to": "run2",
+   "low": 0.0664,
+   "high": 0.1462,
+   "gain": 0.1075
+  },
+  {
+   "town": "islahiye",
+   "from": "base",
+   "to": "run3",
+   "low": 0.0497,
+   "high": 0.163,
+   "gain": 0.1066
+  },
+  {
+   "town": "islahiye",
+   "from": "run1",
+   "to": "run2",
+   "low": 0.0193,
+   "high": 0.0883,
+   "gain": 0.0524
+  },
+  {
+   "town": "islahiye",
+   "from": "run1",
+   "to": "run3",
+   "low": 0.0028,
+   "high": 0.0995,
+   "gain": 0.0515
+  },
+  {
+   "town": "islahiye",
+   "from": "run2",
+   "to": "run3",
+   "low": -0.04,
+   "high": 0.0395,
+   "gain": -0.0009
+  },
+  {
+   "town": "malatya",
+   "from": "base",
+   "to": "run1",
+   "low": 0.1151,
+   "high": 0.2225,
+   "gain": 0.1733
+  },
+  {
+   "town": "malatya",
+   "from": "base",
+   "to": "run2",
+   "low": 0.1228,
+   "high": 0.2286,
+   "gain": 0.1831
+  },
+  {
+   "town": "malatya",
+   "from": "run1",
+   "to": "run2",
+   "low": -0.0184,
+   "high": 0.0326,
+   "gain": 0.0098
+  }
+ ],
+ "xbd": {
+  "f1": 0.8562,
+  "f1_low": 0.826,
+  "f1_high": 0.8805,
+  "buildings": 53137,
+  "precision": 0.893,
+  "recall": 0.8224
+ },
+ "training": {
+  "run1": [
+   {
+    "it": 100,
+    "loss": 1.0896
+   },
+   {
+    "it": 200,
+    "loss": 0.9635
+   },
+   {
+    "it": 300,
+    "loss": 0.9203
+   },
+   {
+    "it": 400,
+    "loss": 0.8933
+   },
+   {
+    "it": 500,
+    "loss": 0.8424
+   },
+   {
+    "it": 600,
+    "loss": 0.8293
+   },
+   {
+    "it": 700,
+    "loss": 0.8217
+   },
+   {
+    "it": 800,
+    "loss": 0.7944
+   },
+   {
+    "it": 900,
+    "loss": 0.8035
+   },
+   {
+    "it": 1000,
+    "loss": 0.7679
+   },
+   {
+    "it": 1100,
+    "loss": 0.8167
+   },
+   {
+    "it": 1200,
+    "loss": 0.7969
+   },
+   {
+    "it": 1300,
+    "loss": 0.7749
+   },
+   {
+    "it": 1400,
+    "loss": 0.7447
+   },
+   {
+    "it": 1500,
+    "loss": 0.747
+   },
+   {
+    "it": 1600,
+    "loss": 0.7315
+   },
+   {
+    "it": 1700,
+    "loss": 0.7495
+   },
+   {
+    "it": 1800,
+    "loss": 0.7108
+   },
+   {
+    "it": 1900,
+    "loss": 0.7127
+   },
+   {
+    "it": 2000,
+    "loss": 0.7292
+   },
+   {
+    "it": 2100,
+    "loss": 0.7251
+   },
+   {
+    "it": 2200,
+    "loss": 0.7301
+   },
+   {
+    "it": 2300,
+    "loss": 0.7057
+   },
+   {
+    "it": 2400,
+    "loss": 0.7049
+   },
+   {
+    "it": 2500,
+    "loss": 0.7186
+   },
+   {
+    "it": 2600,
+    "loss": 0.6877
+   },
+   {
+    "it": 2700,
+    "loss": 0.6707
+   },
+   {
+    "it": 2800,
+    "loss": 0.6819
+   },
+   {
+    "it": 2900,
+    "loss": 0.6716
+   },
+   {
+    "it": 3000,
+    "loss": 0.6917
+   },
+   {
+    "it": 3100,
+    "loss": 0.7165
+   },
+   {
+    "it": 3200,
+    "loss": 0.6771
+   },
+   {
+    "it": 3300,
+    "loss": 0.658
+   },
+   {
+    "it": 3400,
+    "loss": 0.6679
+   },
+   {
+    "it": 3500,
+    "loss": 0.6783
+   },
+   {
+    "it": 3600,
+    "loss": 0.6621
+   },
+   {
+    "it": 3700,
+    "loss": 0.6494
+   },
+   {
+    "it": 3800,
+    "loss": 0.6867
+   },
+   {
+    "it": 3900,
+    "loss": 0.6539
+   },
+   {
+    "it": 4000,
+    "loss": 0.6587
+   }
+  ],
+  "run2": [
+   {
+    "it": 100,
+    "loss": 1.304
+   },
+   {
+    "it": 200,
+    "loss": 1.1648
+   },
+   {
+    "it": 300,
+    "loss": 1.0844
+   },
+   {
+    "it": 400,
+    "loss": 1.0419
+   },
+   {
+    "it": 500,
+    "loss": 1.0021
+   },
+   {
+    "it": 600,
+    "loss": 0.9789
+   },
+   {
+    "it": 700,
+    "loss": 0.9772
+   },
+   {
+    "it": 800,
+    "loss": 0.9246
+   },
+   {
+    "it": 900,
+    "loss": 0.9269
+   },
+   {
+    "it": 1000,
+    "loss": 0.9009
+   },
+   {
+    "it": 1100,
+    "loss": 0.9213
+   },
+   {
+    "it": 1200,
+    "loss": 0.897
+   },
+   {
+    "it": 1300,
+    "loss": 0.8974
+   },
+   {
+    "it": 1400,
+    "loss": 0.868
+   },
+   {
+    "it": 1500,
+    "loss": 0.8815
+   },
+   {
+    "it": 1600,
+    "loss": 0.855
+   },
+   {
+    "it": 1700,
+    "loss": 0.8644
+   },
+   {
+    "it": 1800,
+    "loss": 0.835
+   },
+   {
+    "it": 1900,
+    "loss": 0.8424
+   },
+   {
+    "it": 2000,
+    "loss": 0.8468
+   },
+   {
+    "it": 2100,
+    "loss": 0.8456
+   },
+   {
+    "it": 2200,
+    "loss": 0.8262
+   },
+   {
+    "it": 2300,
+    "loss": 0.802
+   },
+   {
+    "it": 2400,
+    "loss": 0.8201
+   },
+   {
+    "it": 2500,
+    "loss": 0.8056
+   },
+   {
+    "it": 2600,
+    "loss": 0.812
+   },
+   {
+    "it": 2700,
+    "loss": 0.7752
+   },
+   {
+    "it": 2800,
+    "loss": 0.7825
+   },
+   {
+    "it": 2900,
+    "loss": 0.7954
+   },
+   {
+    "it": 3000,
+    "loss": 0.7775
+   },
+   {
+    "it": 3100,
+    "loss": 0.8274
+   },
+   {
+    "it": 3200,
+    "loss": 0.7819
+   },
+   {
+    "it": 3300,
+    "loss": 0.781
+   },
+   {
+    "it": 3400,
+    "loss": 0.7739
+   },
+   {
+    "it": 3500,
+    "loss": 0.7713
+   },
+   {
+    "it": 3600,
+    "loss": 0.7842
+   },
+   {
+    "it": 3700,
+    "loss": 0.7562
+   },
+   {
+    "it": 3800,
+    "loss": 0.7569
+   },
+   {
+    "it": 3900,
+    "loss": 0.7607
+   },
+   {
+    "it": 4000,
+    "loss": 0.7825
+   }
+  ],
+  "run3": [
+   {
+    "it": 100,
+    "loss": 1.3434
+   },
+   {
+    "it": 200,
+    "loss": 1.1628
+   },
+   {
+    "it": 300,
+    "loss": 1.1057
+   },
+   {
+    "it": 400,
+    "loss": 1.0525
+   },
+   {
+    "it": 500,
+    "loss": 1.0393
+   },
+   {
+    "it": 600,
+    "loss": 0.9763
+   },
+   {
+    "it": 700,
+    "loss": 1.0044
+   },
+   {
+    "it": 800,
+    "loss": 1.0044
+   },
+   {
+    "it": 900,
+    "loss": 0.9519
+   },
+   {
+    "it": 1000,
+    "loss": 0.9292
+   },
+   {
+    "it": 1100,
+    "loss": 0.9155
+   },
+   {
+    "it": 1200,
+    "loss": 0.9184
+   },
+   {
+    "it": 1300,
+    "loss": 0.9288
+   },
+   {
+    "it": 1400,
+    "loss": 0.8998
+   },
+   {
+    "it": 1500,
+    "loss": 0.8916
+   },
+   {
+    "it": 1600,
+    "loss": 0.8915
+   },
+   {
+    "it": 1700,
+    "loss": 0.8926
+   },
+   {
+    "it": 1800,
+    "loss": 0.8778
+   },
+   {
+    "it": 1900,
+    "loss": 0.9055
+   },
+   {
+    "it": 2000,
+    "loss": 0.8676
+   },
+   {
+    "it": 2100,
+    "loss": 0.8278
+   },
+   {
+    "it": 2200,
+    "loss": 0.8465
+   },
+   {
+    "it": 2300,
+    "loss": 0.8579
+   },
+   {
+    "it": 2400,
+    "loss": 0.83
+   },
+   {
+    "it": 2500,
+    "loss": 0.8274
+   },
+   {
+    "it": 2600,
+    "loss": 0.8342
+   },
+   {
+    "it": 2700,
+    "loss": 0.7929
+   },
+   {
+    "it": 2800,
+    "loss": 0.8158
+   },
+   {
+    "it": 2900,
+    "loss": 0.8149
+   },
+   {
+    "it": 3000,
+    "loss": 0.8348
+   },
+   {
+    "it": 3100,
+    "loss": 0.8324
+   },
+   {
+    "it": 3200,
+    "loss": 0.7926
+   },
+   {
+    "it": 3300,
+    "loss": 0.7976
+   },
+   {
+    "it": 3400,
+    "loss": 0.8047
+   },
+   {
+    "it": 3500,
+    "loss": 0.7916
+   },
+   {
+    "it": 3600,
+    "loss": 0.7976
+   },
+   {
+    "it": 3700,
+    "loss": 0.7837
+   },
+   {
+    "it": 3800,
+    "loss": 0.7574
+   },
+   {
+    "it": 3900,
+    "loss": 0.7592
+   },
+   {
+    "it": 4000,
+    "loss": 0.7917
+   }
+  ]
+ },
+ "map_towns": {
+  "antakya": [
+   36.15498,
+   36.20546
+  ],
+  "islahiye": [
+   36.6317,
+   37.02518
+  ]
+ }
+}

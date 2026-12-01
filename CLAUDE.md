@@ -28,7 +28,8 @@ Conda env: satellite-project (Python 3.11). Windows, PowerShell.
 - Syria labels are binary (damaged / not damaged) and noisy
 - BRIGHT has 3 damage classes; compare with xBD models by merging minor + major into "damaged"
 - Every pipeline step must be reproducible from configs/
-- Never commit data, imagery or model weights to git
+- Never commit data, imagery or model weights to git. One exception (user decision): dashboard/public/data numbers and
+  map GeoJSON are committed so Vercel can build from GitHub; its before/after photos (public/data/examples/) are not
 - After each phase, stop and show me results before continuing
 
 ## Stack

@@ -63,6 +63,7 @@ export default function Page() {
   const m = loadMetrics();
   const examples = loadExamples();
   const tour = loadTour();
+  const nav = examples.length ? NAV : NAV.filter(([id]) => id !== "examples");
   const best = m.best;
   const ant = m.towns.antakya;
   const isl = m.towns.islahiye;
@@ -82,14 +83,14 @@ export default function Page() {
             Satellite Damage Assessment
           </a>
           <nav className="hidden gap-6 text-sm text-ink-2 md:flex">
-            {NAV.map(([id, l]) => (
+            {nav.map(([id, l]) => (
               <a key={id} href={`#${id}`} className="hover:text-signal">{l}</a>
             ))}
           </nav>
         </div>
         {/* phones: the section links scroll sideways under the title */}
         <nav className="no-scrollbar wrap flex gap-5 overflow-x-auto whitespace-nowrap pb-2.5 text-[13px] text-ink-2 md:hidden">
-          {NAV.map(([id, l]) => (
+          {nav.map(([id, l]) => (
             <a key={id} href={`#${id}`} className="hover:text-signal">{l}</a>
           ))}
         </nav>
@@ -154,14 +155,14 @@ export default function Page() {
         <MapSection stops={tour} />
       </Section>
 
-      <Section id="examples" kicker="Before / after" title="What the models see"
+      {examples.length > 0 && <Section id="examples" kicker="Before / after" title="What the models see"
         intro={<>
           Four Antakya areas, zoomed in on the worst-hit block. Red outlines are damage the fine-tuned model caught; white
           dashed outlines are damage it still misses. Use Blink to flip between the two photos: collapsed buildings
           jump out. The buttons on the right walk through the model’s successes and failures one building at a time.
         </>}>
         <BeforeAfter examples={examples} />
-      </Section>
+      </Section>}
 
       <Section id="improved" kicker="Where it improved" title="Collapse is now recognised; partial damage is still hard"
         intro={<>

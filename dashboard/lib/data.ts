@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 
 // Built by: python src/export_dashboard.py (configs/dashboard.yaml)
@@ -66,8 +66,13 @@ export function loadMetrics(): Metrics {
   return JSON.parse(readFileSync(path.join(dir, "metrics.json"), "utf-8"));
 }
 
+// The before/after photos are not in git (imagery), so a deploy built from GitHub has none:
+// keep only examples whose photos exist, and the page hides the section when there are none.
 export function loadExamples(): Example[] {
-  return JSON.parse(readFileSync(path.join(dir, "examples.json"), "utf-8"));
+  const file = path.join(dir, "examples.json");
+  if (!existsSync(file)) return [];
+  const all: Example[] = JSON.parse(readFileSync(file, "utf-8"));
+  return all.filter((e) => ["pre", "post"].every((k) => existsSync(path.join(dir, "examples", `${e.stem}_${k}.jpg`))));
 }
 
 export const pct = (v: number, digits = 0) => `${(v * 100).toFixed(digits)}%`;
